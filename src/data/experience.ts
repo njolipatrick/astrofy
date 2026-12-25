@@ -81,7 +81,7 @@ export const productProjects: { id: string; name: string; status?: string; summa
     id: "lagos-jetski",
     name: "Lagos Jetski Riders",
     status: "Live",
-    summary: "Ordering connected to the restaurant's till, notifications, and guest and door access for a members' club.",
+    summary: "Ordering connected to the restaurant's till, notifications, and door security hardware connected to member and guest access for a members' club.",
   },
   {
     id: "padel-collective",
@@ -98,7 +98,7 @@ export const productProjects: { id: string; name: string; status?: string; summa
 export const skills: { group: string; items: string[] }[] = [
   { group: "Languages and frameworks", items: ["Node.js", "NestJS", "TypeScript", "JavaScript", "Express.js", "PHP", "Laravel"] },
   { group: "Data", items: ["PostgreSQL", "MongoDB", "MySQL", "Redis", "TypeORM", "Prisma"] },
-  { group: "Architecture", items: ["REST", "GraphQL", "gRPC", "WebSockets", "Microservices", "Event-driven systems", "Message queues"] },
+  { group: "Architecture", items: ["REST", "GraphQL", "gRPC", "WebSockets", "Microservices", "Event-driven systems", "Message queues", "Hardware integration"] },
   { group: "Cloud and delivery", items: ["AWS", "EC2", "Docker", "Kubernetes", "GitHub Actions", "Nginx", "Linux", "Jest"] },
   { group: "AI features", items: ["Retrieval-augmented generation (RAG)", "LLM integration", "Hybrid search"] },
 ];
