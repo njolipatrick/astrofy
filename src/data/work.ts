@@ -39,7 +39,7 @@ export const projects: Project[] = [
   {
     id: "my-money-decisions",
     title: "My Money Decisions",
-    where: "My own product, in development",
+    where: "In development",
     timeline: "my-money-decisions",
     problem: "AI can explain an investment well and still get the numbers wrong.",
     built: "Hybrid search finds the source, AI explains it, and plain code does every calculation.",

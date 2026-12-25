@@ -69,15 +69,7 @@ export const jobs: Job[] = [
   },
 ];
 
-// In the timeline because it is current work, but not a job, so the CV lists it separately.
-export const ownProduct = {
-  id: "my-money-decisions",
-  name: "My Money Decisions, my own product",
-  dates: "In development",
-  summary: "A financial education and AI insights platform for Nigerian retail investors.",
-};
-
-// Products built outside the jobs above. The timeline and the CV both list them.
+// Products built for business owners, outside the jobs above. The timeline and the CV both list them.
 export const productProjects = [
   {
     id: "nre",
@@ -96,6 +88,12 @@ export const productProjects = [
     name: "Padel Collective",
     dates: "In development",
     summary: "Court booking, payments, waitlists and member wallets for a members' padel club in Abuja.",
+  },
+  {
+    id: "my-money-decisions",
+    name: "My Money Decisions",
+    dates: "In development",
+    summary: "A financial education and AI insights platform for Nigerian retail investors.",
   },
 ];
 

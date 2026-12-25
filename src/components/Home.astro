@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import CaseStudy from "./CaseStudy.astro";
 import PostList from "./PostList.astro";
 import VersionSwitch from "./VersionSwitch.astro";
-import { jobs, ownProduct, productProjects, type Job } from "../data/experience";
+import { jobs, productProjects, type Job } from "../data/experience";
 import { versions } from "../data/versions";
 import { projects } from "../data/work";
 import { getPosts } from "../lib/posts";
@@ -21,9 +21,8 @@ const featured = version.featured.map((id) => {
   return project;
 });
 const jobEntry = (job: Job) => ({ ...job, title: `${job.role}, ${job.company}` });
-// The current job, products built since, then earlier jobs.
+// The current job, products built for business owners, then earlier jobs.
 const timeline = [
-  { ...ownProduct, title: ownProduct.name },
   ...jobs.slice(0, 1).map(jobEntry),
   ...productProjects.map((project) => ({ ...project, title: project.name })),
   ...jobs.slice(1).map(jobEntry),

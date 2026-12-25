@@ -63,18 +63,8 @@ const community = [
       ))}
     </section>
 
-    <section class="flex flex-col gap-2">
-      <h2 class={h2}>Own product</h2>
-      <h3 class="text-[19px] font-semibold text-ink">My Money Decisions, in development</h3>
-      <p>
-        A financial education and AI insights platform for Nigerian retail investors. It uses hybrid RAG with
-        table-aware chunking and metadata filtering for answers. All calculations are deterministic, so
-        financial figures never depend on an LLM.
-      </p>
-    </section>
-
     <section class="flex flex-col gap-3">
-      <h2 class={h2}>Projects</h2>
+      <h2 class={h2}>Products built for business owners</h2>
       <ul class="ml-5 list-disc space-y-1">
         {productProjects.map(({ name, dates, summary }) => <li><strong class="text-ink">{name}, {dates.toLowerCase()}.</strong> {summary}</li>)}
       </ul>
