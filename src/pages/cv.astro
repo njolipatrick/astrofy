@@ -12,7 +12,7 @@ import TimeLineElement from "../components/cv/TimeLine.astro";
   <div class="mb-8">
     <h1 class="text-4xl font-bold mb-2">Resume</h1>
     <div class="text-sm text-base-content/70">
-      Last updated: February 2026
+      Last updated: December 2026
     </div>
   </div>
 
@@ -20,12 +20,11 @@ import TimeLineElement from "../components/cv/TimeLine.astro";
   <div class="mb-8">
     <h2 class="text-3xl w-full font-bold mb-4">Profile</h2>
     <div class="text-lg text-justify leading-relaxed">
-      Senior Software Engineer specializing in <strong>backend development with Node.js and the NestJS framework</strong>.
-      Currently at <strong>Duplo</strong>, building scalable fintech infrastructure for Africa's business banking platform.
-      Proven expertise in <strong>microservices architecture, event-driven systems, API development, and cross-functional
-      team leadership</strong>. Track record of delivering mission-critical features from database design to deployment,
-      with strong focus on <strong>compliance automation, notification systems, and A/B testing frameworks</strong>.
-      Passionate about writing clean, maintainable code and building systems that drive business growth.
+      Senior backend engineer building <strong>fintech systems with Node.js, NestJS and TypeScript</strong>.
+      At <strong>Duplo</strong>, a business banking platform, I led the engineering of a multi-step
+      <strong>compliance onboarding system</strong>, designed the <strong>event-driven notification system</strong>
+      across email, Slack and in-app, and built the <strong>A/B testing framework</strong> for user onboarding.
+      I'm also building <strong>My Money Decisions</strong>, an AI insights platform for Nigerian retail investors.
     </div>
   </div>
 
@@ -39,7 +38,7 @@ import TimeLineElement from "../components/cv/TimeLine.astro";
       </div>
       <div class="card bg-base-200 p-4">
         <h3 class="font-bold text-lg mb-2">💼 Industry Focus</h3>
-        <p>Fintech, Healthcare Tech, SaaS Platforms, Payment Systems</p>
+        <p>Fintech, Healthcare Tech, SaaS Platforms</p>
       </div>
       <div class="card bg-base-200 p-4">
         <h3 class="font-bold text-lg mb-2">📈 Current Role</h3>
@@ -125,6 +124,16 @@ import TimeLineElement from "../components/cv/TimeLine.astro";
         </div>
       </div>
 
+      <!-- AI -->
+      <div>
+        <h3 class="text-xl font-semibold mb-3">AI Features</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="badge badge-neutral badge-lg">Retrieval-Augmented Generation (RAG)</span>
+          <span class="badge badge-neutral badge-lg">LLM Integration</span>
+          <span class="badge badge-neutral badge-lg">Hybrid Search</span>
+        </div>
+      </div>
+
       <!-- Specialized Skills -->
       <div>
         <h3 class="text-xl font-semibold mb-3">Specialized Expertise</h3>
@@ -149,7 +158,7 @@ import TimeLineElement from "../components/cv/TimeLine.astro";
     <!-- DUPLO - Current Position -->
     <TimeLineElement
       title="Senior Software Engineer (Contract)"
-      subtitle="December 2024 - Present (1 year 3 months) at Duplo, Nigeria (Remote)"
+      subtitle="December 2024 - Present at Duplo, Nigeria (Remote)"
     >
       <div class="space-y-3">
         <p class="font-semibold">
@@ -214,8 +223,7 @@ import TimeLineElement from "../components/cv/TimeLine.astro";
           deliver on the company's product vision for healthcare technology
         </li>
         <li>
-          Deployed and managed <strong>EC2 production and staging instances</strong> to ensure
-          <strong>99.99% availability</strong> of the web server on production
+          Deployed and managed <strong>EC2 production and staging instances</strong>
         </li>
         <li>
           Designed a <strong>database migration strategy</strong> that moved <strong>100% of existing users</strong>
@@ -292,16 +300,14 @@ import TimeLineElement from "../components/cv/TimeLine.astro";
           <strong>100% of all notifications</strong> across the platform
         </li>
         <li>
-          Implemented a <strong>RESTful API</strong> for the company's SAAS platform, resulting
-          in a <strong>40% increase in sales</strong> due to improved user experience
+          Implemented a <strong>RESTful API</strong> for the company's SAAS platform
         </li>
         <li>
           Designed a <strong>complex import feature using Excel sheets</strong> as input files to
           help users import bulk documents, driving company's <strong>software adoption rate</strong>
         </li>
         <li>
-          Collaborated with cross-functional teams to <strong>integrate third-party APIs and platforms</strong>,
-          resulting in a seamless user experience and <strong>increased customer satisfaction by 60%</strong>
+          Collaborated with cross-functional teams to <strong>integrate third-party APIs and platforms</strong>
         </li>
         <li>
           Gained foundational experience in <strong>microservices architecture and API design patterns</strong>
@@ -318,6 +324,23 @@ import TimeLineElement from "../components/cv/TimeLine.astro";
           <span class="badge badge-neutral badge-sm">SAAS Platform</span>
         </div>
       </div>
+    </TimeLineElement>
+  </div>
+
+  <!-- Projects -->
+  <div class="mb-8">
+    <h2 class="text-3xl w-full font-bold mb-4">Projects</h2>
+  </div>
+
+  <div class="time-line-container mb-10">
+    <TimeLineElement title="My Money Decisions" subtitle="In development">
+      <p class="mb-3">
+        A financial education and AI insights platform for Nigerian retail investors.
+      </p>
+      <ul class="list-disc ml-6 space-y-2">
+        <li>Hybrid RAG with table-aware chunking and metadata filtering</li>
+        <li>Deterministic calculations, so financial figures never depend on an LLM</li>
+      </ul>
     </TimeLineElement>
   </div>
 
