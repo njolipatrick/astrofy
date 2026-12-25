@@ -69,7 +69,7 @@ export const jobs: Job[] = [
   },
 ];
 
-// Products built for business owners, outside the jobs above. The timeline and the CV both list them.
+// Products built for organizations and business owners, outside the jobs above. The timeline and the CV both list them.
 export const productProjects = [
   {
     id: "nre",

@@ -21,7 +21,7 @@ const featured = version.featured.map((id) => {
   return project;
 });
 const jobEntry = (job: Job) => ({ ...job, title: `${job.role}, ${job.company}` });
-// The current job, products built for business owners, then earlier jobs.
+// The current job, products built for organizations and business owners, then earlier jobs.
 const timeline = [
   ...jobs.slice(0, 1).map(jobEntry),
   ...productProjects.map((project) => ({ ...project, title: project.name })),
