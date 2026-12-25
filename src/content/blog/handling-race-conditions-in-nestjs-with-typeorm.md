@@ -171,29 +171,32 @@ export class User {
 async updateBalanceOptimistic(
   userId: string,
   amount: number,
-): Promise<User> {
+): Promise<void> {
   const maxRetries = 3;
 
   for (let i = 0; i < maxRetries; i++) {
-    try {
-      const user = await this.userRepository.findOne({ 
-        where: { id: userId } 
-      });
+    const user = await this.userRepository.findOneByOrFail({ id: userId });
 
-      user.balance += amount;
+    // Only update the row if the version is still the one we read.
+    // TypeORM increases the version as part of the same update.
+    const result = await this.userRepository.update(
+      { id: userId, version: user.version },
+      { balance: Number(user.balance) + amount },
+    );
 
-      // TypeORM checks version automatically
-      return await this.userRepository.save(user);
-    } catch (error) {
-      if (error.name === 'OptimisticLockVersionMismatchError' && i < maxRetries - 1) {
-        await new Promise(r => setTimeout(r, 100 * Math.pow(2, i)));
-        continue;
-      }
-      throw error;
+    if (result.affected === 1) {
+      return;
     }
+
+    // Someone else changed the row first, so wait, read it again and retry
+    await new Promise(r => setTimeout(r, 100 * Math.pow(2, i)));
   }
+
+  throw new Error('Update failed - too many conflicting updates');
 }
 ```
+
+**Important:** `save()` increases the version, but it doesn't check that the version is still the one you read. A stale `save()` will overwrite newer data without an error, so the check has to be part of the update itself.
 
 **When to use:** Profile updates, settings changes, low-conflict scenarios.
 
