@@ -8,6 +8,8 @@ export interface Props {
 	description: string;
 	image?: string;
 	ogType?: string;
+	/** Set on articles, so search engines show the author and date. */
+	article?: { headline: string; publishedAt: Date };
 }
 
 const { 
@@ -15,14 +17,61 @@ const {
 	description, 
 	image = '/social.png',
 	ogType = 'website',
+	article,
 } = Astro.props;
+
+const person = {
+	'@type': 'Person',
+	'@id': 'https://njolipatrick.com/#person',
+	name: 'Patrick Timothy Njoli',
+	jobTitle: 'Senior Software Engineer',
+	url: 'https://njolipatrick.com/',
+	image: 'https://njolipatrick.com/social.png',
+	description: 'Senior Software Engineer in Lagos who starts with the business goal, then chooses the technology that gets there.',
+	address: { '@type': 'PostalAddress', addressLocality: 'Lagos', addressCountry: 'NG' },
+	worksFor: { '@type': 'Organization', name: 'Duplo' },
+	sameAs: [
+		'https://www.linkedin.com/in/njolipatrick',
+		'https://github.com/njolipatrick',
+		'https://x.com/njolipatrick',
+	],
+	knowsAbout: [
+		'Software Engineering',
+		'System Architecture',
+		'SaaS',
+		'Fintech',
+		'Compliance Systems',
+		'Event-Driven Systems',
+		'Hardware Integration',
+		'Data Migration',
+		'AI Features',
+	],
+};
+
+const schema = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		person,
+		{ '@type': 'WebSite', name: 'Patrick Timothy Njoli', url: 'https://njolipatrick.com/' },
+		...(article
+			? [{
+					'@type': 'BlogPosting',
+					headline: article.headline,
+					description,
+					datePublished: article.publishedAt.toISOString(),
+					image: new URL(image, Astro.url).href,
+					mainEntityOfPage: Astro.url.href,
+					author: { '@id': person['@id'] },
+				}]
+			: []),
+	],
+};
 ---
 
 <!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<meta name="generator" content={Astro.generator} />
 <link rel="canonical" href={Astro.url} />
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 <meta name="language" content="English" />
@@ -51,33 +100,4 @@ const {
 <meta name="twitter:site" content="@njolipatrick" />
 
 <!-- Schema.org Structured Data for SEO -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Patrick Timothy Njoli",
-  "jobTitle": "Senior Software Engineer",
-  "url": "https://njolipatrick.com",
-  "sameAs": [
-    "https://twitter.com/njolipatrick",
-    "https://github.com/njolipatrick",
-    "https://linkedin.com/in/njolipatrick"
-  ],
-  "knowsAbout": [
-    "Software Engineering",
-    "System Architecture",
-    "SaaS",
-    "Fintech",
-    "Compliance Systems",
-    "Event-Driven Systems",
-    "Data Migration",
-    "AI Features"
-  ],
-  "worksFor": {
-    "@type": "Organization",
-    "name": "Duplo"
-  },
-  "workLocation": "Nigeria",
-  "description": "Senior Software Engineer in Lagos. I start with the business goal, then choose the technology that gets there. Notifications, onboarding, data migration and AI features for SaaS, fintech and healthcare products."
-}
-</script>
+<script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />

@@ -10,14 +10,15 @@ interface Props {
   ogType?: string;
   image?: string;
   home?: string;
+  article?: { headline: string; publishedAt: Date };
 }
-const { title = SITE_TITLE, description = SITE_DESCRIPTION, ogType, image, home } = Astro.props;
+const { title = SITE_TITLE, description = SITE_DESCRIPTION, ogType, image, home, article } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en" data-theme="patrick">
   <head>
-    <BaseHead title={title} description={description} ogType={ogType} image={image} />
+    <BaseHead title={title} description={description} ogType={ogType} image={image} article={article} />
   </head>
   <body class="flex min-h-screen flex-col bg-base-100 text-[17px] leading-relaxed text-base-content">
     <Header home={home} />

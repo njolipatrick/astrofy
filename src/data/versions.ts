@@ -20,7 +20,7 @@ export const versions: Record<"saas" | "fintech", Version> = {
       "I start with the business goal, then choose the technology that gets there. At Duplo, a business banking platform, I built A/B testing that shows which signups become active users, and one service for email, Slack and in-app messages. I work remotely from Lagos.",
     title: "Patrick Timothy Njoli - Senior Software Engineer for SaaS products",
     description:
-      "Senior Software Engineer in Lagos. I start with the business goal, then choose the technology that gets there. Notifications, onboarding, A/B testing and AI features for SaaS products.",
+      "Senior Software Engineer in Lagos, working remotely. Onboarding, notifications, A/B testing and AI features for SaaS products. See case studies and CV.",
     image: "/social.png",
     featured: ["notifications", "ab-testing", "my-money-decisions"],
   },
@@ -32,7 +32,7 @@ export const versions: Record<"saas" | "fintech", Version> = {
       "I start with the business goal, then choose the technology that gets there. At Duplo, a business banking platform, I led compliance onboarding, where mistakes cost money and audits are real. I work remotely from Lagos.",
     title: "Patrick Timothy Njoli - Senior Software Engineer for fintech products",
     description:
-      "Senior Software Engineer in Lagos. I start with the business goal, then choose the technology that gets there. Compliance onboarding, financial APIs and AI features for fintech products.",
+      "Senior Software Engineer in Lagos, working remotely. Compliance onboarding, financial APIs and AI features for fintech products. See case studies and CV.",
     image: "/social-fintech.png",
     featured: ["compliance", "financial-api", "my-money-decisions"],
   },
