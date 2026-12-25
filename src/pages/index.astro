@@ -1,70 +1,65 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import HorizontalCard from "../components/HorizontalCard.astro";
-import { getCollection } from "astro:content";
-import createSlug from "../lib/createSlug";
-import { fetchHashnodePosts } from "src/lib/hashnode";
+import CaseStudy from "../components/CaseStudy.astro";
+import PostList from "../components/PostList.astro";
+import { jobs, ownProduct } from "../data/experience";
+import { projects } from "../data/work";
+import { getPosts } from "../lib/posts";
 
-const posts = await fetchHashnodePosts();
+const posts = (await getPosts()).filter((post) => post.data.featured);
+const featured = projects.filter((project) => project.featured);
+const timeline = [
+  { ...ownProduct, title: ownProduct.name },
+  ...jobs.map((job) => ({ ...job, title: `${job.role}, ${job.company}` })),
+];
 ---
 
-<BaseLayout sideBarActiveItemID="home">
-  <div class="pb-12 mt-5">
-    <div class="text-xl py-1">Hey there 👋</div>
-    <div class="text-5xl font-bold">I'm Patrick Timothy Njoli</div>
-    <div class="text-3xl py-3 font-bold">
-      Senior Backend Engineer | Node.js, NestJS, TypeScript
-    </div>
-    <div class="py-2">
-      <p class="text-lg">
-        I build backend systems for fintech products, where mistakes cost money and
-        audits are real. At <b>Duplo</b>, a business banking platform, I led the engineering
-        of a <b>multi-step compliance onboarding system</b>, designed the <b>event-driven
-        notification system</b>, and built the <b>A/B testing framework</b> for user onboarding.
-      </p>
-      <p class="text-lg mt-4">
-        I'm also building <b>My Money Decisions</b>, a financial education and AI insights
-        platform for Nigerian retail investors. It uses hybrid RAG for answers and
-        deterministic code for every calculation.
-      </p>
-      <p class="text-lg mt-4">
-        I like owning systems end to end, from schema design to production monitoring, and taking on larger scope and responsibility as products grow.
-      </p>
-      <p class="text-lg mt-4">
-        Core stack: Node.js, NestJS, TypeScript, PostgreSQL, AWS, Docker.
+<BaseLayout>
+  <section class="px-5 pb-16 pt-12 md:px-10 md:pt-14 xl:px-20">
+    <div class="mx-auto flex max-w-[1120px] flex-col gap-6">
+      <h1 class="max-w-[1000px] text-[clamp(38px,6vw,76px)] font-bold leading-[1.04] tracking-[-0.03em] text-ink">
+        Senior backend engineer for fintech products.
+      </h1>
+      <p class="max-w-[720px] text-xl leading-relaxed md:text-[21px]">
+        I build systems where mistakes cost money and audits are real. At Duplo, a business banking
+        platform, I led compliance onboarding. I work remotely from Lagos with Node.js, NestJS and TypeScript.
       </p>
     </div>
-    <div class="mt-8">
-      <a
-        class="btn btn-outline"
-        href="https://www.linkedin.com/in/njolipatrick/"
-        target="_blank"
-      >
-        Let's connect!</a
-      >
-      <a href="/cv" target="_self" class="btn btn-outline ml-5">
-        Review my Resume
-      </a>
+  </section>
+
+  <div id="work">
+    {featured.map((project, i) => <CaseStudy project={project} shaded={i % 2 === 0} />)}
+    <div class="bg-base-200 px-5 pb-14 md:px-10 md:pb-[72px] xl:px-20">
+      <div class="mx-auto max-w-[1120px]">
+        <a href="/work" class="btn btn-primary text-base normal-case">See more work</a>
+      </div>
     </div>
-  </div>
-  <div>
-    <div class="text-3xl w-full font-bold mb-5 mt-10">Latest from blog</div>
   </div>
 
-  {
-    posts.map((post) => (
-      <>
-        <HorizontalCard
-          title={post.title}
-          img={post.coverImage.url}
-          desc={post.subtitle}
-          url={"/blog/" + createSlug(post.title, post.slug)}
-          target="_self"
-          badge={post.badge}
-          publishedAt={post.publishedAt}
-        />
-        <div class="divider my-0" />
-      </>
-    ))
-  }
-</BaseLayout> 
+  <section id="experience" class="px-5 py-14 md:px-10 md:py-[72px] xl:px-20">
+    <div class="mx-auto flex max-w-[1120px] flex-col gap-5">
+      <h2 class="text-[34px] font-bold leading-tight text-ink">Experience</h2>
+      <ul>
+        {timeline.map((job) => (
+          <li id={job.id} class="timeline-entry flex flex-col gap-x-7 gap-y-1 border-t border-line py-5 md:flex-row">
+            <p class="text-base md:w-[180px] md:shrink-0">{job.dates}</p>
+            <div>
+              <h3 class="text-[19px] font-semibold text-ink">{job.title}</h3>
+              <p class="mt-1">{job.summary}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p><a href="/cv" class="font-semibold text-primary underline underline-offset-4">Read the full CV</a></p>
+    </div>
+  </section>
+
+  {posts.length > 0 && (
+    <section class="bg-base-200 px-5 py-14 md:px-10 md:py-[72px] xl:px-20">
+      <div class="mx-auto flex max-w-[1120px] flex-col gap-5">
+        <h2 class="text-[34px] font-bold leading-tight text-ink">Writing</h2>
+        <PostList posts={posts} />
+      </div>
+    </section>
+  )}
+</BaseLayout>

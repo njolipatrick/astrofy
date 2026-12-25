@@ -1,25 +1,17 @@
 ---
-const today = new Date();
+import { EMAIL, GITHUB, LINKEDIN, X_PROFILE } from "../config";
 ---
 
-<footer class="footer footer-center block mb-5 pt-10">
-  <div>
-    <div class="pb-2">
-      &copy; {today.getFullYear()} Njoli Patrick
+<footer class="no-print bg-primary px-5 py-11 text-primary-content md:px-10 xl:px-20">
+  <div class="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-x-10 gap-y-5">
+    <p class="max-w-[560px] text-2xl font-bold leading-tight">
+      I like owning systems end to end, and taking on more as products grow.
+    </p>
+    <div class="flex flex-wrap gap-x-6 font-semibold underline underline-offset-4">
+      <a class="inline-flex min-h-11 items-center" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+      <a class="inline-flex min-h-11 items-center" href={LINKEDIN}>LinkedIn</a>
+      <a class="inline-flex min-h-11 items-center" href={GITHUB}>GitHub</a>
+      <a class="inline-flex min-h-11 items-center" href={X_PROFILE}>X</a>
     </div>
-    <!-- <div class="inline opacity-75">
-      Developed by <a
-        href="https://manuelernestog.github.io"
-        target="_blank"
-        class="font-bold">Manuel Ernesto</a
-      > using
-      Thanks for using this template. You can keep this line to support my work :)
-      <a
-        href="https://astrofy-template.netlify.app/"
-        target="_blank"
-        class="font-bold">Astrofy Template ⚡️</a
-      >
-    </div> -->
   </div>
 </footer>
-<style></style>

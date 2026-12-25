@@ -1,0 +1,33 @@
+---
+// A row of steps joined by arrows. It turns into a column on phones.
+// A step can be a list, which is drawn as parallel outcomes.
+export interface Step {
+  label: string | string[];
+  mine?: boolean;
+}
+interface Props {
+  steps: Step[];
+}
+const { steps } = Astro.props;
+const box = "rounded-lg border px-2 py-3 text-center text-[15px] font-semibold leading-tight";
+const plain = "border-[#5b6a7d] bg-base-100 text-ink";
+---
+
+<div class="flex flex-col gap-2 sm:flex-row sm:items-center">
+  {steps.map(({ label, mine }, i) => (
+    <>
+      {i > 0 && (
+        <span aria-hidden="true" class="rotate-90 text-center text-xl leading-none sm:rotate-0">→</span>
+      )}
+      {Array.isArray(label) ? (
+        <div class="flex min-w-0 flex-col gap-2 sm:flex-1">
+          {label.map((item) => <div class:list={[box, plain]}>{item}</div>)}
+        </div>
+      ) : (
+        <div class:list={[box, "min-w-0 sm:flex-1", mine ? "border-primary bg-primary text-primary-content" : plain]}>
+          {label}
+        </div>
+      )}
+    </>
+  ))}
+</div>

@@ -8,15 +8,13 @@ export interface Props {
 	description: string;
 	image?: string;
 	ogType?: string;
-	keywords?: string;
 }
 
 const { 
 	title, 
 	description, 
-	image = '/social_img.webp', 
+	image = '/social.png',
 	ogType = 'website',
-	keywords = 'Patrick Njoli, Patrick Timothy Njoli, Njoli Patrick, Backend Developer Nigeria, Backend Engineer Nigeria, Node.js Developer, NestJS Developer, NestJS Specialist, Senior Backend Engineer, Duplo, API Development, RESTful APIs, GraphQL, Microservices Architecture, TypeScript Developer, JavaScript Backend, Server-side Development, Backend Architecture, PostgreSQL Expert, MongoDB, Database Design, AWS Cloud, Docker, DevOps, CI/CD, Nigerian Software Engineer, Lagos Tech, African Tech Talent, Backend Engineering Best Practices'
 } = Astro.props;
 ---
 
@@ -34,7 +32,6 @@ const {
 <title>{title}</title>
 <meta name="title" content={title} />
 <meta name="description" content={description} />
-<meta name="keywords" content={keywords} />
 <meta name="author" content="Patrick Timothy Njoli" />
 
 <!-- Open Graph / Facebook -->
@@ -52,10 +49,6 @@ const {
 <meta property="twitter:image" content={new URL(image, Astro.url)} />
 <meta name="twitter:creator" content="@njolipatrick" />
 <meta name="twitter:site" content="@njolipatrick" />
-
-<!-- Preconnect to external domains for performance -->
-<link rel="preconnect" href="https://cdn.hashnode.com" />
-<link rel="dns-prefetch" href="https://cdn.hashnode.com" />
 
 <!-- Schema.org Structured Data for SEO -->
 <script type="application/ld+json">

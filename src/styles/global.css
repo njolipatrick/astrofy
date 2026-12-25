@@ -1,3 +1,80 @@
-.time-line-container>div:last-child .education__time>.education__line {
-    display: none;
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('/fonts/space-grotesk.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+html {
+  scroll-padding-top: 24px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #35d0bd;
+  outline-offset: 3px;
+}
+
+/* Marks the timeline entry that a project linked to. */
+.timeline-entry:target {
+  border-top-color: #35d0bd;
+  box-shadow: inset 0 2px 0 #35d0bd;
+}
+
+/* The CV page is also the source of public/patrick-njoli-cv.pdf. */
+@media print {
+  @page {
+    size: A4;
+    margin: 13mm 15mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  body * {
+    color: #1a1f26 !important;
+    background: transparent !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .cv {
+    max-width: none !important;
+    padding: 0 !important;
+    gap: 13px !important;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .cv section,
+  .cv header {
+    gap: 6px;
+  }
+
+  .cv h1 {
+    font-size: 25px;
+  }
+
+  .cv h2 {
+    font-size: 16px;
+    break-after: avoid;
+  }
+
+  .cv h3,
+  .cv header p:first-of-type {
+    font-size: 13px;
+  }
+
+  .cv article {
+    break-inside: avoid;
+  }
 }

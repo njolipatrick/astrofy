@@ -1,69 +1,19 @@
 ---
-import { type BlogSchema } from "../content/config";
+import type { CollectionEntry } from "astro:content";
 import BaseLayout from "./BaseLayout.astro";
-import dayjs from "dayjs";
-import localizedFormat from "dayjs/plugin/localizedFormat";
+import { formatDate } from "../lib/posts";
 
-export interface Props extends BlogSchema {}
-
-const {
-  title,
-  subtitle,
-  publishedAt,
-  updatedAt,
-  coverImage,
-  tags = [],
-  content,
-} = Astro.props;
-dayjs.extend(localizedFormat);
-const displayDate = dayjs(publishedAt).format("ll");
-import { Image } from "astro:assets"; 
+type Props = CollectionEntry<"blog">["data"];
+const { title, subtitle, publishedAt } = Astro.props;
 ---
 
-<BaseLayout
-  title={title}
-  description={subtitle}
-  image={coverImage}
-  ogType="article"
->
-  <main class="md:flex md:justify-center" >
-    <article class="prose prose-lg max-w-[750px] prose-img:mx-auto"set:html={content.html}>
-      {
-        coverImage && (
-          <Image
-            width={750}
-            height={422}
-            format="webp"
-            src={coverImage.url}
-            alt={title}
-            class="w-full mb-6"
-          />
-        )
-      }
-      <h1 class="title my-2 text-4xl font-bold">{title}</h1>
-      {publishedAt && <time>{displayDate}</time>}
-      <br />
-      <!-- {badge && <div class="badge badge-secondary my-1">{badge}</div>} -->
-      {
-        tags &&
-          tags.map((tag) => (
-            <a
-              href={`/blog/tag/${tag}`}
-              class="badge badge-outline ml-2 no-underline"
-            >
-              {tag}
-            </a>
-          ))
-      }
-      {
-        updatedAt && (
-          <div>
-            {" "}
-            Last updated on <time>{updatedAt}</time>{" "}
-          </div>
-        )
-      }
-      <div class="divider my-2"></div>
-    </article>
-  </main>
+<BaseLayout title={`${title} - Patrick Timothy Njoli`} description={subtitle} ogType="article">
+  <article class="mx-auto max-w-[760px] px-5 py-12">
+    <h1 class="text-4xl font-bold leading-tight text-ink md:text-5xl">{title}</h1>
+    <p class="mt-4">Patrick Timothy Njoli, <time datetime={publishedAt.toISOString()}>{formatDate(publishedAt)}</time></p>
+    <div class="prose prose-lg mt-8 max-w-none text-base-content prose-headings:text-ink prose-p:text-base-content prose-li:text-base-content prose-strong:text-ink prose-a:text-primary prose-pre:text-[15px]">
+      <slot />
+    </div>
+    <p class="mt-10"><a href="/blog" class="font-semibold text-primary underline underline-offset-4">All articles</a></p>
+  </article>
 </BaseLayout>

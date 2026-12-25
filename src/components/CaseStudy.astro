@@ -1,0 +1,41 @@
+---
+import Flow from "./Flow.astro";
+import type { Project } from "../data/work";
+interface Props {
+  project: Project;
+  shaded?: boolean;
+}
+const { project, shaded = false } = Astro.props;
+const { title, where, timeline, problem, built, result, flows, note } = project;
+const parts = [
+  ["The problem", problem],
+  ["What I built", built],
+  ["The result", result],
+];
+---
+
+<section class:list={["px-5 py-14 md:px-10 md:py-[72px] xl:px-20", shaded && "bg-base-200"]}>
+  <div class="mx-auto grid max-w-[1120px] items-center gap-x-16 gap-y-9 lg:grid-cols-2">
+    <div class="flex flex-col gap-4">
+      <div>
+        <p class="font-semibold text-primary">{where}</p>
+        <h2 class="text-[34px] font-bold leading-tight text-ink">{title}</h2>
+      </div>
+      {parts.map(([name, text]) => (
+        <div>
+          <h3 class="font-semibold text-ink">{name}</h3>
+          <p>{text}</p>
+        </div>
+      ))}
+      <p>
+        <a href={`/#${timeline}`} aria-label={`See ${title} in my experience`} class="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">
+          See it in my experience
+        </a>
+      </p>
+    </div>
+    <div class="flex flex-col gap-2.5">
+      {flows.map((steps) => <Flow steps={steps} />)}
+      {note && <p class="rounded-lg border border-dashed border-edge p-2 text-center text-[15px]">{note}</p>}
+    </div>
+  </div>
+</section>

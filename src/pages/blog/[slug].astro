@@ -1,44 +1,18 @@
 ---
-import { type CollectionEntry, getCollection } from "astro:content";
-import type { BlogSchema } from "../../content/config";
+import type { CollectionEntry } from "astro:content";
 import PostLayout from "../../layouts/PostLayout.astro";
-import createSlug from "../../lib/createSlug";
-import { fetchHashnodePosts } from "src/lib/hashnode";
+import { getPosts } from "../../lib/posts";
 
 export async function getStaticPaths() {
-  const postEntries = await fetchHashnodePosts();
-  return postEntries.map((entry) => ({
-    params: { slug: createSlug(entry.title) },
-    props: {
-      title: entry.title,
-      subtitle: entry.subtitle,
-      content: entry.content,
-      updatedAt: entry.updatedAt,
-      publishedAt: entry.publishedAt,
-      coverImage: entry.coverImage,
-      tags: entry.tags,
-    },
-  })); 
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
 }
- 
 
-const { slug } = Astro.params;
-const { title, subtitle, content, publishedAt, updatedAt, coverImage, tags } =
-  Astro.props;
-// const post: BlogSchema = entry.data;
+interface Props {
+  post: CollectionEntry<"blog">;
+}
+const { post } = Astro.props;
+const { Content } = await post.render();
 ---
 
-<PostLayout
-  title={title}
-  subtitle={subtitle}
-  ,
-  content={content}
-  ,
-  publishedAt={publishedAt}
-  ,
-  updatedAt={updatedAt}
-  ,
-  coverImage={coverImage}
-  ,
-  tags={tags}
-/> 
+<PostLayout {...post.data}><Content /></PostLayout>
