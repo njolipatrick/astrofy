@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import CaseStudy from "./CaseStudy.astro";
 import PostList from "./PostList.astro";
 import VersionSwitch from "./VersionSwitch.astro";
-import { jobs, ownProduct } from "../data/experience";
+import { jobs, ownProduct, productProjects, type Job } from "../data/experience";
 import { versions } from "../data/versions";
 import { projects } from "../data/work";
 import { getPosts } from "../lib/posts";
@@ -20,9 +20,13 @@ const featured = version.featured.map((id) => {
   if (!project) throw new Error(`No project with id "${id}" in work.ts`);
   return project;
 });
+const jobEntry = (job: Job) => ({ ...job, title: `${job.role}, ${job.company}` });
+// Newest first: the current job, the 2026 projects, then earlier jobs.
 const timeline = [
   { ...ownProduct, title: ownProduct.name },
-  ...jobs.map((job) => ({ ...job, title: `${job.role}, ${job.company}` })),
+  ...jobs.slice(0, 1).map(jobEntry),
+  ...productProjects.map((project) => ({ ...project, title: `${project.name}, project` })),
+  ...jobs.slice(1).map(jobEntry),
 ];
 ---
 

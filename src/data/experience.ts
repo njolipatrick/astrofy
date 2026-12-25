@@ -77,6 +77,28 @@ export const ownProduct = {
   summary: "A financial education and AI insights platform for Nigerian retail investors.",
 };
 
+// Products built outside the jobs above. The timeline and the CV both list them.
+export const productProjects = [
+  {
+    id: "padel-collective",
+    name: "Padel Collective",
+    dates: "2026",
+    summary: "Court booking, payments, waitlists and member wallets for a members' padel club in Abuja.",
+  },
+  {
+    id: "nre",
+    name: "National Rights Exchange (NRE)",
+    dates: "2026",
+    summary: "A Nigerian music rights platform that matches broadcast plays to songs and calculates royalties.",
+  },
+  {
+    id: "lagos-jetski",
+    name: "Lagos Jetski Riders",
+    dates: "2026",
+    summary: "Ordering connected to the restaurant's till, notifications, and guest and door access for a members' club.",
+  },
+];
+
 export const skills: { group: string; items: string[] }[] = [
   { group: "Languages and frameworks", items: ["Node.js", "NestJS", "TypeScript", "JavaScript", "Express.js", "PHP", "Laravel"] },
   { group: "Data", items: ["PostgreSQL", "MongoDB", "MySQL", "Redis", "TypeORM", "Prisma"] },

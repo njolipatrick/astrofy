@@ -2,7 +2,7 @@
 // Update public/patrick-njoli-cv.pdf after changing this page: open /cv and print it to PDF.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { CV_FILE, EMAIL } from "../config";
-import { jobs, skills } from "../data/experience";
+import { jobs, productProjects, skills } from "../data/experience";
 
 const h2 = "text-[28px] font-bold leading-tight text-ink";
 const education = [
@@ -71,6 +71,13 @@ const community = [
         table-aware chunking and metadata filtering for answers. All calculations are deterministic, so
         financial figures never depend on an LLM.
       </p>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class={h2}>Projects</h2>
+      <ul class="ml-5 list-disc space-y-1">
+        {productProjects.map(({ name, summary }) => <li><strong class="text-ink">{name}.</strong> {summary}</li>)}
+      </ul>
     </section>
 
     <section class="flex flex-col gap-3">
