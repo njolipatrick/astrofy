@@ -126,7 +126,7 @@ Then, using the command
 git status
 ```
 
-![Terminal output of git status](https://cdn.hashnode.com/res/hashnode/image/upload/v1627733632162/x2upyEe6x.png?auto=compress,format&format=webp)
+![Terminal output of git status](../../assets/git/git-status.png)
 
 Here, our changes haven’t been staged and using
 
@@ -144,7 +144,7 @@ Then go on to type in our command line
 git log
 ```
 
-![Terminal output of git log](https://cdn.hashnode.com/res/hashnode/image/upload/v1627734080795/30wySUc5B.png?auto=compress,format&format=webp)
+![Terminal output of git log](../../assets/git/git-log.png)
 
 To now see we have had 2 commits and their various messages.
 
