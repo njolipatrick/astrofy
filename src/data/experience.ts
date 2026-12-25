@@ -45,7 +45,7 @@ export const jobs: Job[] = [
     company: "Revent Technologies",
     dates: "Oct 2022 to Jul 2023",
     summary:
-      "Node.js API that improved the speed and reliability of a client's financial infrastructure by 60%.",
+      "Built an API that improved the speed and reliability of a client's financial infrastructure by 60%.",
     points: [
       "Designed and built a Node.js API that improved the speed and reliability of a client's internal financial infrastructure by 60%.",
       "Led the development of a MySQL database system that increased data processing speed by 50%.",
@@ -78,7 +78,7 @@ export const ownProduct = {
 };
 
 export const skills: { group: string; items: string[] }[] = [
-  { group: "Backend", items: ["Node.js", "NestJS", "TypeScript", "JavaScript", "Express.js", "PHP", "Laravel"] },
+  { group: "Languages and frameworks", items: ["Node.js", "NestJS", "TypeScript", "JavaScript", "Express.js", "PHP", "Laravel"] },
   { group: "Data", items: ["PostgreSQL", "MongoDB", "MySQL", "Redis", "TypeORM", "Prisma"] },
   { group: "Architecture", items: ["REST", "GraphQL", "gRPC", "WebSockets", "Microservices", "Event-driven systems", "Message queues"] },
   { group: "Cloud and delivery", items: ["AWS", "EC2", "Docker", "Kubernetes", "GitHub Actions", "Nginx", "Linux", "Jest"] },

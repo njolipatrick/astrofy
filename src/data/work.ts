@@ -72,9 +72,9 @@ export const projects: Project[] = [
     where: "Revent Technologies",
     timeline: "revent",
     problem: "A client's internal financial infrastructure needed to be faster and more reliable.",
-    built: "A Node.js API, and a MySQL database system that sped up data processing by 50%.",
+    built: "A new API, and a database system that sped up data processing by 50%.",
     result: "Speed and reliability improved by 60%.",
-    flows: [[{ label: "Internal tools" }, { label: "Node.js API", mine: true }, { label: "MySQL database", mine: true }]],
+    flows: [[{ label: "Internal tools" }, { label: "New API", mine: true }, { label: "New database", mine: true }]],
   },
   {
     title: "Bulk import from Excel",
