@@ -66,7 +66,7 @@ const community = [
     <section class="flex flex-col gap-3">
       <h2 class={h2}>Products built for organizations and business owners</h2>
       <ul class="ml-5 list-disc space-y-1">
-        {productProjects.map(({ name, dates, summary }) => <li><strong class="text-ink">{name}, {dates.toLowerCase()}.</strong> {summary}</li>)}
+        {productProjects.map(({ name, status, summary }) => <li><strong class="text-ink">{status ? `${name}, ${status.toLowerCase()}` : name}.</strong> {summary}</li>)}
       </ul>
     </section>
 

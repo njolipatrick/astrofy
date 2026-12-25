@@ -70,29 +70,27 @@ export const jobs: Job[] = [
 ];
 
 // Products built for organizations and business owners, outside the jobs above. The timeline and the CV both list them.
-export const productProjects = [
+export const productProjects: { id: string; name: string; status?: string; summary: string }[] = [
   {
     id: "nre",
     name: "National Rights Exchange (NRE)",
-    dates: "Live",
+    status: "Live",
     summary: "A Nigerian music rights platform that matches broadcast plays to songs and calculates royalties.",
   },
   {
     id: "lagos-jetski",
     name: "Lagos Jetski Riders",
-    dates: "Live",
+    status: "Live",
     summary: "Ordering connected to the restaurant's till, notifications, and guest and door access for a members' club.",
   },
   {
     id: "padel-collective",
     name: "Padel Collective",
-    dates: "In development",
     summary: "Court booking, payments, waitlists and member wallets for a members' padel club in Abuja.",
   },
   {
     id: "my-money-decisions",
     name: "My Money Decisions",
-    dates: "In development",
     summary: "A financial education and AI insights platform for Nigerian retail investors.",
   },
 ];

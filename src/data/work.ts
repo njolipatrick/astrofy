@@ -39,7 +39,7 @@ export const projects: Project[] = [
   {
     id: "my-money-decisions",
     title: "My Money Decisions",
-    where: "In development",
+    where: "Financial education and AI",
     timeline: "my-money-decisions",
     problem: "AI can explain an investment well and still get the numbers wrong.",
     built: "Hybrid search finds the source, AI explains it, and plain code does every calculation.",
@@ -62,7 +62,7 @@ export const projects: Project[] = [
   {
     id: "padel",
     title: "Court booking and payments",
-    where: "Padel Collective, in development",
+    where: "Padel Collective",
     timeline: "padel-collective",
     problem: "Two people can want the same court at the same moment, and plans change after they have paid.",
     built: "Timed holds, verified payments, waitlists, rescheduling and refunds to a member wallet.",

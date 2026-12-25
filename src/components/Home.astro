@@ -24,7 +24,7 @@ const jobEntry = (job: Job) => ({ ...job, title: `${job.role}, ${job.company}` }
 // The current job, products built for organizations and business owners, then earlier jobs.
 const timeline = [
   ...jobs.slice(0, 1).map(jobEntry),
-  ...productProjects.map((project) => ({ ...project, title: project.name })),
+  ...productProjects.map((project) => ({ ...project, dates: project.status, title: project.name })),
   ...jobs.slice(1).map(jobEntry),
 ];
 ---
@@ -57,7 +57,7 @@ const timeline = [
       <ul>
         {timeline.map((job) => (
           <li id={job.id} class="timeline-entry flex flex-col gap-x-7 gap-y-1 border-t border-line py-5 md:flex-row">
-            <p class="text-base md:w-[180px] md:shrink-0">{job.dates}</p>
+            <p class:list={["text-base md:w-[180px] md:shrink-0", !job.dates && "hidden md:block"]}>{job.dates}</p>
             <div>
               <h3 class="text-[19px] font-semibold text-ink">{job.title}</h3>
               <p class="mt-1">{job.summary}</p>
