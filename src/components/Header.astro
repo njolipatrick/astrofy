@@ -3,9 +3,14 @@ import { Image } from "astro:assets";
 import patrick from "../assets/patrick.jpg";
 import { CV_FILE } from "../config";
 
+interface Props {
+  home?: string;
+}
+const { home = "/" } = Astro.props;
+
 const links = [
   { label: "Work", href: "/work" },
-  { label: "Experience", href: "/#experience" },
+  { label: "Experience", href: `${home}#experience` },
   { label: "Writing", href: "/blog" },
   { label: "About", href: "/about" },
 ];
@@ -13,7 +18,7 @@ const links = [
 
 <header class="no-print px-5 py-4 md:px-10 xl:px-20">
   <div class="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-x-7 gap-y-1">
-    <a href="/" class="flex min-h-12 items-center gap-3 text-lg font-bold text-ink">
+    <a href={home} class="flex min-h-12 items-center gap-3 text-lg font-bold text-ink">
       <Image src={patrick} alt="" width={88} height={88} class="h-11 w-11 rounded-full object-cover" />
       Patrick Timothy Njoli
     </a>

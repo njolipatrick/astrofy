@@ -1,6 +1,8 @@
 import type { Step } from "../components/Flow.astro";
 
 export interface Project {
+  // versions.ts uses this to choose the home page projects. /work shows all of them.
+  id: string;
   title: string;
   where: string;
   // Matches an id in experience.ts, so the project can link to its place in the timeline.
@@ -10,12 +12,11 @@ export interface Project {
   result: string;
   flows: Step[][];
   note?: string;
-  // The home page shows featured projects. /work shows all of them.
-  featured?: boolean;
 }
 
 export const projects: Project[] = [
   {
+    id: "compliance",
     title: "Compliance onboarding",
     where: "Duplo",
     timeline: "duplo",
@@ -24,9 +25,9 @@ export const projects: Project[] = [
     result: "Faster onboarding and fewer manual steps.",
     flows: [[{ label: "Business applies" }, { label: "Documents validated", mine: true }, { label: "Role-based review", mine: true }, { label: "Approved" }]],
     note: "Audit trail records every step",
-    featured: true,
   },
   {
+    id: "notifications",
     title: "Event-driven notifications",
     where: "Duplo",
     timeline: "duplo",
@@ -34,9 +35,9 @@ export const projects: Project[] = [
     built: "One event-driven service for email, Slack and in-app messages.",
     result: "More accurate messages and fewer failures.",
     flows: [[{ label: "Product event" }, { label: "Notification service", mine: true }, { label: ["Email", "Slack", "In-app"] }]],
-    featured: true,
   },
   {
+    id: "my-money-decisions",
     title: "My Money Decisions",
     where: "My own product, in development",
     timeline: "my-money-decisions",
@@ -47,9 +48,9 @@ export const projects: Project[] = [
       [{ label: "Investor asks" }, { label: "Hybrid search", mine: true }, { label: "AI writes answer" }],
       [{ label: "Figures needed" }, { label: "Plain code calculates", mine: true }, { label: "Exact number" }],
     ],
-    featured: true,
   },
   {
+    id: "ab-testing",
     title: "A/B testing for onboarding",
     where: "Duplo",
     timeline: "duplo",
@@ -59,6 +60,7 @@ export const projects: Project[] = [
     flows: [[{ label: "New signup" }, { label: "Experiment tracking", mine: true }, { label: ["Version A", "Version B"] }]],
   },
   {
+    id: "health-records",
     title: "Health record migration",
     where: "My Medical Bank",
     timeline: "my-medical-bank",
@@ -68,6 +70,7 @@ export const projects: Project[] = [
     flows: [[{ label: "Existing users" }, { label: "Migration", mine: true }, { label: "New health record system" }]],
   },
   {
+    id: "financial-api",
     title: "Financial infrastructure API",
     where: "Revent Technologies",
     timeline: "revent",
@@ -77,6 +80,7 @@ export const projects: Project[] = [
     flows: [[{ label: "Internal tools" }, { label: "New API", mine: true }, { label: "New database", mine: true }]],
   },
   {
+    id: "bulk-import",
     title: "Bulk import from Excel",
     where: "Beezop Technologies",
     timeline: "beezop",

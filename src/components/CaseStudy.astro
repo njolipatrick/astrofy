@@ -4,8 +4,10 @@ import type { Project } from "../data/work";
 interface Props {
   project: Project;
   shaded?: boolean;
+  // The home page version whose timeline the project links to.
+  home?: string;
 }
-const { project, shaded = false } = Astro.props;
+const { project, shaded = false, home = "/" } = Astro.props;
 const { title, where, timeline, problem, built, result, flows, note } = project;
 const parts = [
   ["The problem", problem],
@@ -28,7 +30,7 @@ const parts = [
         </div>
       ))}
       <p>
-        <a href={`/#${timeline}`} aria-label={`See ${title} in my experience`} class="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">
+        <a href={`${home}#${timeline}`} aria-label={`See ${title} in my experience`} class="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">
           See it in my experience
         </a>
       </p>
