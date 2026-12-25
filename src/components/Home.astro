@@ -21,11 +21,11 @@ const featured = version.featured.map((id) => {
   return project;
 });
 const jobEntry = (job: Job) => ({ ...job, title: `${job.role}, ${job.company}` });
-// Newest first: the current job, the 2026 projects, then earlier jobs.
+// The current job, products built since, then earlier jobs.
 const timeline = [
   { ...ownProduct, title: ownProduct.name },
   ...jobs.slice(0, 1).map(jobEntry),
-  ...productProjects.map((project) => ({ ...project, title: `${project.name}, project` })),
+  ...productProjects.map((project) => ({ ...project, title: project.name })),
   ...jobs.slice(1).map(jobEntry),
 ];
 ---

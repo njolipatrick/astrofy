@@ -80,22 +80,22 @@ export const ownProduct = {
 // Products built outside the jobs above. The timeline and the CV both list them.
 export const productProjects = [
   {
-    id: "padel-collective",
-    name: "Padel Collective",
-    dates: "2026",
-    summary: "Court booking, payments, waitlists and member wallets for a members' padel club in Abuja.",
-  },
-  {
     id: "nre",
     name: "National Rights Exchange (NRE)",
-    dates: "2026",
+    dates: "Live",
     summary: "A Nigerian music rights platform that matches broadcast plays to songs and calculates royalties.",
   },
   {
     id: "lagos-jetski",
     name: "Lagos Jetski Riders",
-    dates: "2026",
+    dates: "Live",
     summary: "Ordering connected to the restaurant's till, notifications, and guest and door access for a members' club.",
+  },
+  {
+    id: "padel-collective",
+    name: "Padel Collective",
+    dates: "In development",
+    summary: "Court booking, payments, waitlists and member wallets for a members' padel club in Abuja.",
   },
 ];
 
