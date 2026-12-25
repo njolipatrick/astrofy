@@ -16,14 +16,14 @@ html {
 }
 
 :focus-visible {
-  outline: 2px solid #35d0bd;
+  outline: 2px solid #8b93ff;
   outline-offset: 3px;
 }
 
 /* Marks the timeline entry that a project linked to. */
 .timeline-entry:target {
-  border-top-color: #35d0bd;
-  box-shadow: inset 0 2px 0 #35d0bd;
+  border-top-color: #8b93ff;
+  box-shadow: inset 0 2px 0 #8b93ff;
 }
 
 /* The CV page is also the source of public/patrick-njoli-cv.pdf. */

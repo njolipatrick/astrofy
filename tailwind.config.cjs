@@ -19,7 +19,7 @@ module.exports = {
       {
         patrick: {
           'color-scheme': 'dark',
-          primary: '#35d0bd',
+          primary: '#8b93ff',
           'primary-content': '#12161b',
           neutral: '#252d37',
           'neutral-content': '#edf0f5',
