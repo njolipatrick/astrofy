@@ -96,9 +96,9 @@ export const projects: Project[] = [
     where: "Lagos Jetski Riders, live",
     timeline: "lagos-jetski",
     problem: "The club's doors have to open for members and their guests, and staff need to know who is inside.",
-    built: "A service that connects the club's software to its door access hardware. It issues entry codes, records each door event and removes guest access after the host leaves.",
+    built: "I installed and wired the door readers, then built the service that connects them to the club's software. It issues entry codes, records each door event and removes guest access after the host leaves.",
     result: "Members and guests get in with their own code, and staff can see who is in the club.",
-    flows: [[{ label: "Member or guest" }, { label: "Entry code", mine: true }, { label: "Door reader" }, { label: "Who is inside", mine: true }]],
+    flows: [[{ label: "Member or guest" }, { label: "Entry code", mine: true }, { label: "Door reader", mine: true }, { label: "Who is inside", mine: true }]],
   },
   {
     id: "health-records",

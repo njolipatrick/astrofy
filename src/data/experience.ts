@@ -81,7 +81,7 @@ export const productProjects: { id: string; name: string; status?: string; summa
     id: "lagos-jetski",
     name: "Lagos Jetski Riders",
     status: "Live",
-    summary: "Ordering connected to the restaurant's till, notifications, and door security hardware connected to member and guest access for a members' club.",
+    summary: "Ordering connected to the restaurant's till, notifications, and door security for a members' club, from installing and wiring the door readers to the software for member and guest access.",
   },
   {
     id: "padel-collective",
